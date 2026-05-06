@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>「姿」優生 - 關注香港學生脊椎健康</title>
+    <style>
+        :root {
+            --primary-blue: #2563eb;
+            --light-blue: #eff6ff;
+            --text-dark: #1f2937;
+            --text-gray: #4b5563;
+            --white: #ffffff;
+            --bg-gradient: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            --youtube-red: #ff0000;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft JhengHei", sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 動畫類 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: var(--bg-gradient);
+            padding: 20px;
+        }
+
+        .hero-icon {
+            font-size: 50px;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .hero p {
+            max-width: 700px;
+            color: var(--text-gray);
+            margin-bottom: 30px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .btn-blue { background: var(--primary-blue); color: white; }
+        .btn-white { background: white; color: var(--text-dark); border: 1px solid #ddd; }
+        .btn-yt { background: var(--youtube-red); color: white; margin-top: 15px; width: 100%; text-align: center; }
+        .btn:hover { opacity: 0.8; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+
+        /* 數據區塊 */
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin: 60px 0 40px;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 0 10%;
+            margin-bottom: 80px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-blue);
+            display: block;
+        }
+
+        /* 網格佈局 */
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 0 10%;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid var(--primary-blue);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .card h3 { margin-bottom: 15px; color: var(--primary-blue); }
+        .card ul { list-style: none; }
+        .card li::before { content: "✓ "; color: #10b981; font-weight: bold; }
+
+        /* 脊椎解剖區 */
+        .anatomy-section {
+            background: white;
+            padding: 60px 10%;
+            margin-top: 50px;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .anatomy-img { flex: 1; min-width: 300px; text-align: center; }
+        .anatomy-img img { max-width: 100%; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .anatomy-text { flex: 1; min-width: 300px; }
+
+        /* 改善運動 */
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 0 10% 80px;
+        }
+
+        .ex-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ex-img-placeholder {
+            width: 100%;
+            height: 200px;
+            background: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+        }
+
+        .ex-info { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .tag {
+            background: #d1fae5;
+            color: #065f46;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            background: #1e293b;
+            color: white;
+            text-align: center;
+            padding: 40px;
+            margin-top: 60px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-icon">脊</div>
+        <h1>「姿」優生</h1>
+        <h2>關注香港學生脊椎健康</h2>
+        <p>香港學生面對沉重的學業壓力，長時間坐著溫習、背負重書包，導致脊椎問題日益嚴重。讓我們一起認識脊椎健康的重要性，學習正確姿勢，預防脊椎問題。</p>
+        <div class="btn-group">
+            <a href="#problems" class="btn btn-blue">了解脊椎問題</a>
+            <a href="#exercises" class="btn btn-white">查看改善運動</a>
+        </div>
+    </section>
+
+    <h2 class="section-title reveal">令人擔憂的數據</h2>
+    <div class="stats-container reveal">
+        <div class="stat-card">
+            <span class="stat-number" data-target="70">0</span>
+            <p>70% 香港學童有不同程度脊骨問題</p>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number" data-target="5">0</span>
+            <p>書包超重 3-5 公斤 (平均超出重量)</p>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number" data-target="10">0</span>
+            <p>每日平均坐姿 8-10 小時</p>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number" data-target="20">0</span>
+            <p>15-20% 青少年有脊柱側彎比例</p>
+        </div>
+    </div>
+
+    <h2 class="section-title reveal" id="problems">脊椎問題成因</h2>
+    <div class="grid-4 reveal">
+        <div class="card">
+            <h3>書包過重</h3>
+            <p>超過體重 10% 的重量會壓迫脊椎，導致姿勢不良。</p>
+            <ul>
+                <li>使用雙肩帶書包</li>
+                <li>只帶必需品</li>
+                <li>定期清理書包</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>低頭使用電子產品</h3>
+            <p>低頭 60 度時，頸部需承受重達 27 公斤的壓力。</p>
+            <ul>
+                <li>螢幕與眼睛平行</li>
+                <li>每 30 分鐘休息</li>
+                <li>使用支架墊高裝置</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>坐姿不正確</h3>
+            <p>蹺腳、趴睡或斜坐會導致脊椎受力不均。</p>
+            <ul>
+                <li>背部緊貼椅背</li>
+                <li>雙腳平放地面</li>
+                <li>避免蹺腳或癱坐</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>缺乏運動</h3>
+            <p>核心肌群無力無法支撐脊椎，容易造成變形。</p>
+            <ul>
+                <li>每天運動 30 分鐘</li>
+                <li>加強核心訓練</li>
+                <li>多做伸展運動</li>
+            </ul>
+        </div>
+    </div>
+
+    <section class="anatomy-section reveal">
+        <div class="anatomy-img">
+            <!-- 修正後的圖片路徑 -->
+            <img src="1-脊椎結構-1024x1024.jpg" alt="脊椎結構圖">
+        </div>
+        <div class="anatomy-text">
+            <h2>認識你的脊椎</h2>
+            <p>脊椎是支撐身體的核心，主要功能是支撐身體、控制活動及保護神經組織。它分為五大部分：</p>
+            <br>
+            <ul>
+                <li><strong>頸椎 (Cervical - 7節)</strong>: 位於頸部，支撐頭部。</li>
+                <li><strong>胸椎 (Thoracic - 12節)</strong>: 位於胸部後方，連接肋骨。</li>
+                <li><strong>腰椎 (Lumbar - 5節)</strong>: 位於腰部，承受大部分體重。</li>
+                <li><strong>薦椎 (Sacral)</strong>: 位於骨盆區域。</li>
+                <li><strong>尾椎 (Coccyx)</strong>: 位於脊椎的最末端。</li>
+            </ul>
+        </div>
+    </section>
+
+    <h2 class="section-title reveal" id="exercises">改善脊椎運動教學</h2>
+    <div class="exercise-grid">
+        <div class="ex-card reveal">
+            <div class="ex-img-placeholder">[貓牛式伸展圖示]</div>
+            <div class="ex-info">
+                <div>
+                    <span class="tag">初級 · 靈活度</span>
+                    <h3>貓牛式伸展</h3>
+                    <p>改善圓背、增加脊椎靈活度。動作要緩慢，保持正常呼吸。</p>
+                </div>
+                <a href="https://www.youtube.com/results?search_query=貓牛式+教學" target="_blank" class="btn btn-yt">▶ YouTube 教學影片</a>
+            </div>
+        </div>
+        <div class="ex-card reveal">
+            <div class="ex-img-placeholder">[平板支撐圖示]</div>
+            <div class="ex-info">
+                <div>
+                    <span class="tag">中級 · 核心強化</span>
+                    <h3>平板支撐</h3>
+                    <p>強化核心肌群，提供脊椎更好的支撐。維持姿勢 30 秒至 1 分鐘。</p>
+                </div>
+                <a href="https://www.youtube.com/results?search_query=平板支撐+教學" target="_blank" class="btn btn-yt">▶ YouTube 教學影片</a>
+            </div>
+        </div>
+        <div class="ex-card reveal">
+            <div class="ex-img-placeholder">[胸部開展圖示]</div>
+            <div class="ex-info">
+                <div>
+                    <span class="tag">初級 · 姿勢改善</span>
+                    <h3>胸部開展伸展</h3>
+                    <p>伸展胸部肌肉，改善圓肩及寒背問題。感受胸部伸展，保持 20-30 秒。</p>
+                </div>
+                <a href="https://www.youtube.com/results?search_query=開胸伸展+教學" target="_blank" class="btn btn-yt">▶ YouTube 教學影片</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 香港學生健康計畫 - 關注脊椎，由我做起</p>
+    </footer>
+
+    <script>
+        // 滾動顯現動畫
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    const stats = entry.target.querySelectorAll('.stat-number');
+                    stats.forEach(num => animateValue(num));
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // 數據跳動動畫
+        function animateValue(obj) {
+            if (obj.getAttribute('data-animated')) return;
+            obj.setAttribute('data-animated', 'true');
+            const target = parseInt(obj.getAttribute('data-target'));
+            let start = 0;
+            const duration = 1500;
+            const stepTime = Math.abs(Math.floor(duration / target));
+            
+            const timer = setInterval(() => {
+                start += 1;
+                let suffix = (obj.getAttribute('data-target') == "70" || obj.getAttribute('data-target') == "20") ? "%" : "";
+                obj.innerText = start + suffix;
+                if (start >= target) {
+                    clearInterval(timer);
+                    obj.innerText = target + suffix;
+                }
+            }, stepTime);
+        }
+
+        // 平滑滾動
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if(this.getAttribute('href').length > 1) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
